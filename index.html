@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IELTS Reading — Entry Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --text: #1A1814;
+    --text2: #5C5850;
+    --text3: #9C9890;
+    --accent: #2B5F8E;
+    --accent-light: #E8F0F8;
+    --accent-mid: #4A7FAE;
+    --success: #2D7A4F;
+    --success-light: #E8F5EE;
+    --danger: #B84040;
+    --danger-light: #FAECEC;
+    --border: rgba(26,24,20,0.1);
+    --border2: rgba(26,24,20,0.18);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 12px rgba(26,24,20,0.07);
+    --shadow-lg: 0 8px 32px rgba(26,24,20,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 8px rgba(26,24,20,0.05);
+  }
+
+  .topbar-brand {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+
+  .timer-pill.warning {
+    background: var(--danger-light);
+    color: var(--danger);
+    border-color: rgba(184,64,64,0.25);
+  }
+
+  .timer-icon {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .prog-track {
+    width: 80px;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── INTRO ── */
+  .intro-wrap {
+    max-width: 580px;
+    margin: 5vh auto 0;
+    padding: 2rem;
+  }
+
+  .intro-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .intro-title {
+    font-family: 'Lora', serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .intro-subtitle {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .info-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .info-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    flex: 1;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .info-chip .ic-val {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    display: block;
+  }
+
+  .info-chip .ic-lbl {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  .section-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .section-list-title {
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .section-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .section-row:last-child { border-bottom: none; }
+
+  .sec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sec-name { color: var(--text); font-weight: 400; flex: 1; }
+  .sec-count { color: var(--text3); font-size: 12px; }
+
+  .btn-start {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-start:hover { background: #234e77; transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+
+  /* ── TEST LAYOUT ── */
+  #screen-test { padding-bottom: 3rem; }
+
+  .test-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .passage-col {
+    position: sticky;
+    top: 72px;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  .col-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+
+  .passage-body {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text2);
+  }
+
+  .passage-body strong {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    display: block;
+    margin: 1.25rem 0 0.4rem;
+    letter-spacing: 0.01em;
+  }
+
+  .passage-body strong:first-child { margin-top: 0; }
+
+  .passage-h {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  /* ── QUESTIONS COL ── */
+  .questions-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .q-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .q-sec-header {
+    padding: 14px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-sec-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .q-sec-desc {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+
+  .q-block {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-block:last-child { border-bottom: none; }
+
+  .q-text {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .q-num-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+
+  .opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.5;
+  }
+
+  .opt:hover { border-color: var(--accent-mid); color: var(--text); background: var(--accent-light); }
+
+  .opt.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .gap-input {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    transition: border-color 0.2s;
+    margin-top: 6px;
+  }
+
+  .gap-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .gap-input::placeholder { color: var(--text3); }
+
+  .heading-bank {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .heading-bank-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .heading-bank-item {
+    font-size: 12px;
+    color: var(--text2);
+    padding: 3px 0;
+    line-height: 1.5;
+  }
+
+  /* ── SUBMIT BAR ── */
+  .submit-bar {
+    max-width: 1100px;
+    margin: 1.25rem auto 0;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .submit-note { font-size: 12px; color: var(--text3); }
+
+  .btn-submit {
+    padding: 11px 28px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s, transform 0.15s;
+  }
+
+  .btn-submit:hover:not(:disabled) { background: #234e77; transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* ── RESULTS ── */
+  #screen-result { padding: 3rem 1.5rem; }
+
+  .result-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .band-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .band-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .band-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--accent-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .band-num {
+    font-family: 'Lora', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .band-word {
+    font-size: 10px;
+    color: var(--accent-mid);
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .band-title {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .band-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .score-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .score-tile.full { grid-column: 1 / -1; }
+
+  .st-lbl { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+  .st-val { font-size: 20px; font-weight: 500; color: var(--text); }
+  .st-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .score-bar-wrap { margin-top: 8px; }
+  .score-bar-track {
+    height: 5px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .rec-header {
+    padding: 12px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .rec-body { padding: 14px 18px; }
+
+  .rec-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.55;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rec-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .rec-item:first-child { padding-top: 0; }
+
+  .rec-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .btn-retry {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-retry:hover { background: var(--surface2); color: var(--text); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-wrap > * {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .intro-wrap > *:nth-child(1) { animation-delay: 0.05s; }
+  .intro-wrap > *:nth-child(2) { animation-delay: 0.10s; }
+  .intro-wrap > *:nth-child(3) { animation-delay: 0.15s; }
+  .intro-wrap > *:nth-child(4) { animation-delay: 0.20s; }
+  .intro-wrap > *:nth-child(5) { animation-delay: 0.25s; }
+  .intro-wrap > *:nth-child(6) { animation-delay: 0.30s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .test-container { grid-template-columns: 1fr; }
+    .passage-col { position: static; max-height: 280px; }
+    .topbar { padding: 0 1rem; }
+    .info-row { flex-direction: column; }
+    .score-grid { grid-template-columns: 1fr; }
+    .score-tile.full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR (hidden on intro) -->
+<div class="topbar" id="topbar" style="display:none;">
+  <div class="topbar-brand">IELTS Reading — Entry Test</div>
+  <div class="topbar-right">
+    <div class="progress-mini">
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <span id="prog-text">0/25</span>
+    </div>
+    <div class="timer-pill" id="timer-pill">
+      <svg class="timer-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span id="timer-val">30:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO SCREEN -->
+<div id="screen-intro" class="screen active">
+  <div class="intro-wrap">
+    <div class="intro-eyebrow">Placement Assessment</div>
+    <h1 class="intro-title">IELTS Reading<br/>Entry Test</h1>
+    <p class="intro-subtitle">This diagnostic test estimates your current reading band and recommends which track to start from. Answer as best you can — there is no penalty for guessing.</p>
+
+    <div class="info-row">
+      <div class="info-chip"><span class="ic-val">25</span><span class="ic-lbl">Questions</span></div>
+      <div class="info-chip"><span class="ic-val">30</span><span class="ic-lbl">Minutes</span></div>
+      <div class="info-chip"><span class="ic-val">4</span><span class="ic-lbl">Sections</span></div>
+    </div>
+
+    <div class="section-list">
+      <div class="section-list-title">What's covered</div>
+      <div class="section-row"><div class="sec-dot" style="background:#2B5F8E"></div><span class="sec-name">True / False / Not Given</span><span class="sec-count">8 questions</span></div>
+      <div class="section-row"><div class="sec-dot" style="background:#1D9E75"></div><span class="sec-name">Matching headings</span><span class="sec-count">5 questions</span></div>
+      <div class="section-row"><div class="sec-dot" style="background:#B84040"></div><span class="sec-name">Gap fill (one word)</span><span class="sec-count">6 questions</span></div>
+      <div class="section-row"><div class="sec-dot" style="background:#7B5EA7"></div><span class="sec-name">Multiple choice</span><span class="sec-count">6 questions</span></div>
+    </div>
+
+    <button class="btn-start" onclick="startTest()">Begin test →</button>
+  </div>
+</div>
+
+<!-- TEST SCREEN -->
+<div id="screen-test" class="screen">
+  <div class="test-container">
+
+    <!-- PASSAGE -->
+    <div class="passage-col">
+      <div class="col-label">Reading passage</div>
+      <p class="passage-h">Urban farming: growing food in the city</p>
+      <div class="passage-body">
+        Urban farming — the practice of cultivating, processing, and distributing food in or around cities — has grown significantly over the past two decades. Once considered a niche activity, it is now recognised by city planners, nutritionists, and environmental scientists as a potential contributor to sustainable urban development.
+
+        <strong>Paragraph A</strong>
+        Proponents argue that urban farms reduce the distance food travels from producer to consumer, thereby cutting carbon emissions associated with transportation. A study conducted in Berlin found that locally grown vegetables required, on average, 40% less energy to reach the table compared with produce imported from rural areas. However, critics point out that urban land is expensive, and the energy required to heat or illuminate indoor growing facilities can offset these environmental gains.
+
+        <strong>Paragraph B</strong>
+        Beyond environmental considerations, urban farms have been linked to improvements in community well-being. Research in Detroit, where vacant lots were converted into community gardens, showed a measurable decrease in neighbourhood crime rates and an increase in social cohesion among residents. Participants reported feeling a greater sense of ownership over their environment and stronger ties with their neighbours.
+
+        <strong>Paragraph C</strong>
+        The economic viability of urban farming remains a contested issue. While some operations — particularly rooftop hydroponic farms — have achieved commercial success by supplying premium restaurants and supermarkets, the majority of small-scale urban farms continue to rely on grants or volunteer labour. Economists argue that without structural subsidies, urban farming cannot compete with industrial agriculture on price.
+
+        <strong>Paragraph D</strong>
+        Technology is increasingly reshaping what is possible in urban agriculture. Vertical farming systems, which stack crops in controlled indoor environments, can produce yields up to 100 times greater per square metre than conventional outdoor methods. Sensors monitor soil moisture, temperature, and nutrient levels in real time, dramatically reducing waste and increasing efficiency.
+
+        <strong>Paragraph E</strong>
+        Despite its promise, urban farming faces significant regulatory hurdles. Zoning laws in many cities were not designed with food production in mind, and obtaining permission to operate a farm — even on a small rooftop — can be a lengthy and expensive process. Advocates have called on city governments to simplify planning regulations and offer tax incentives to urban farmers.
+      </div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div class="questions-col" id="questions-col"></div>
+  </div>
+
+  <div class="submit-bar">
+    <span class="submit-note" id="submit-note">Answer at least 10 questions to submit</span>
+    <button class="btn-submit" id="btn-submit" onclick="submitTest()" disabled>Submit test</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="screen-result" class="screen">
+  <div class="result-wrap">
+    <div class="band-hero">
+      <div class="band-ring">
+        <div class="band-num" id="res-band">—</div>
+        <div class="band-word">Band</div>
+      </div>
+      <div class="band-title" id="res-title">—</div>
+      <div class="band-desc" id="res-desc">—</div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-tile full">
+        <div class="st-lbl">Total score</div>
+        <div class="st-val" id="res-total">—</div>
+        <div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" id="bar-total"></div></div></div>
+      </div>
+      <div class="score-tile">
+        <div class="st-lbl">True / False / Not Given</div>
+        <div class="st-val" id="res-tfng">—</div>
+        <div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" id="bar-tfng"></div></div></div>
+      </div>
+      <div class="score-tile">
+        <div class="st-lbl">Matching headings</div>
+        <div class="st-val" id="res-mh">—</div>
+        <div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" id="bar-mh"></div></div></div>
+      </div>
+      <div class="score-tile">
+        <div class="st-lbl">Gap fill</div>
+        <div class="st-val" id="res-gf">—</div>
+        <div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" id="bar-gf"></div></div></div>
+      </div>
+      <div class="score-tile">
+        <div class="st-lbl">Multiple choice</div>
+        <div class="st-val" id="res-mc">—</div>
+        <div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" id="bar-mc"></div></div></div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-header">Recommended learning track</div>
+      <div class="rec-body" id="rec-body"></div>
+    </div>
+
+    <button class="btn-retry" onclick="restartTest()">↩ Retake test</button>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  tfng: [
+    { id:'q1', text:'Urban farming has become more widely accepted by professionals in city planning and environmental science.', ans:'TRUE' },
+    { id:'q2', text:'The Berlin study proved that urban farms always produce lower carbon emissions than rural farms.', ans:'FALSE' },
+    { id:'q3', text:'Critics believe that energy costs for indoor facilities may cancel out transportation savings.', ans:'TRUE' },
+    { id:'q4', text:'The Detroit community gardens were funded by a government grant programme.', ans:'NOT GIVEN' },
+    { id:'q5', text:'Residents of Detroit reported feeling less connected to their community after the gardens were established.', ans:'FALSE' },
+    { id:'q6', text:'All urban farms have achieved commercial success by selling to restaurants.', ans:'FALSE' },
+    { id:'q7', text:'Economists suggest that subsidies are necessary for urban farms to compete commercially.', ans:'TRUE' },
+    { id:'q8', text:'City governments in all countries have already simplified zoning laws for urban farms.', ans:'NOT GIVEN' },
+  ],
+  headings: [
+    { id:'q9',  para:'Paragraph A', ans:'iv' },
+    { id:'q10', para:'Paragraph B', ans:'ii' },
+    { id:'q11', para:'Paragraph C', ans:'v' },
+    { id:'q12', para:'Paragraph D', ans:'i' },
+    { id:'q13', para:'Paragraph E', ans:'iii' },
+  ],
+  headingOpts: [
+    { val:'i',   label:'New technology transforming crop production' },
+    { val:'ii',  label:'Social benefits beyond food supply' },
+    { val:'iii', label:'Legal barriers slowing expansion' },
+    { val:'iv',  label:'Environmental arguments and their limits' },
+    { val:'v',   label:'Questions about financial sustainability' },
+    { val:'vi',  label:'Government investment in urban agriculture' },
+  ],
+  gapfill: [
+    { id:'q14', before:'Urban farming involves cultivating food in or', after:'cities.', ans:'around' },
+    { id:'q15', before:'Locally grown vegetables required', after:'% less energy than imported produce, according to the Berlin study.', ans:'40' },
+    { id:'q16', before:'Converting vacant lots into community gardens led to a decrease in', after:'rates in Detroit.', ans:'crime' },
+    { id:'q17', before:'Vertical farming can produce yields up to 100 times greater per square', after:'than outdoor methods.', ans:'metre' },
+    { id:'q18', before:'Advocates want governments to offer tax', after:'to urban farmers.', ans:'incentives' },
+    { id:'q19', before:'Sensors in vertical farms monitor soil moisture, temperature, and', after:'levels in real time.', ans:'nutrient' },
+  ],
+  mc: [
+    { id:'q20', text:'What is the main purpose of the passage?', opts:['A — To argue that urban farming is superior to rural farming','B — To present a balanced overview of urban farming\'s benefits and challenges','C — To prove that urban farming is economically unviable','D — To describe only the environmental impact of urban farming'], ans:'B' },
+    { id:'q21', text:'Which word is closest in meaning to "proponents" as used in Paragraph A?', opts:['A — Critics','B — Researchers','C — Supporters','D — Farmers'], ans:'C' },
+    { id:'q22', text:'According to the passage, which type of urban farm has been most commercially successful?', opts:['A — Community gardens on vacant lots','B — Small-scale volunteer-run farms','C — Rooftop hydroponic operations','D — Underground vertical farms'], ans:'C' },
+    { id:'q23', text:'The word "offset" in Paragraph A most likely means:', opts:['A — Increase','B — Cancel out','C — Support','D — Measure'], ans:'B' },
+    { id:'q24', text:'What does the passage suggest about current zoning laws?', opts:['A — They actively support urban farming','B — They were not created with urban farming in mind','C — They have recently been reformed in most cities','D — They only apply to large-scale operations'], ans:'B' },
+    { id:'q25', text:'Which statement best describes the economic situation of most small urban farms?', opts:['A — They are highly profitable','B — They rely on grants or volunteer labour','C — They compete well with industrial farms','D — They are funded by premium restaurants'], ans:'B' },
+  ]
+};
+
+const answers = {};
+let timerSecs = 1800;
+let timerInterval = null;
+let qNum = 0;
+
+function startTest() {
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('screen-test').classList.add('active');
+  document.getElementById('topbar').style.display = 'flex';
+  buildQuestions();
+  startTimer();
+}
+
+function buildQuestions() {
+  const col = document.getElementById('questions-col');
+  col.innerHTML = '';
+  qNum = 0;
+
+  /* Section A */
+  const sA = mkSection('Section A — True / False / Not Given', 'Do the following statements agree with the information in the passage? Write TRUE, FALSE, or NOT GIVEN.');
+  DATA.tfng.forEach(q => {
+    qNum++;
+    const b = mkQBlock(qNum, q.text);
+    const opts = mkOpts(['TRUE','FALSE','NOT GIVEN'], q.id);
+    b.appendChild(opts);
+    sA.appendChild(b);
+  });
+  col.appendChild(sA);
+
+  /* Section B */
+  const sB = mkSection('Section B — Matching headings', 'Match each paragraph (A–E) with the correct heading. Use each heading only once.');
+  const bank = document.createElement('div');
+  bank.className = 'heading-bank';
+  bank.innerHTML = '<div class="heading-bank-title">List of headings</div>' +
+    DATA.headingOpts.map(h => `<div class="heading-bank-item"><strong>${h.val}</strong> — ${h.label}</div>`).join('');
+  sB.appendChild(bank);
+  DATA.headings.forEach(q => {
+    qNum++;
+    const b = mkQBlock(qNum, q.para);
+    const opts = mkOpts(DATA.headingOpts.map(h => `${h.val} — ${h.label}`), q.id, DATA.headingOpts.map(h => h.val));
+    b.appendChild(opts);
+    sB.appendChild(b);
+  });
+  col.appendChild(sB);
+
+  /* Section C */
+  const sC = mkSection('Section C — Gap fill', 'Complete each sentence using NO MORE THAN ONE WORD from the passage.');
+  DATA.gapfill.forEach(q => {
+    qNum++;
+    const b = mkQBlock(qNum, `${q.before} _______ ${q.after}`);
+    const inp = document.createElement('input');
+    inp.className = 'gap-input';
+    inp.type = 'text';
+    inp.placeholder = 'Type one word...';
+    inp.setAttribute('autocomplete','off');
+    inp.addEventListener('input', () => { answers[q.id] = inp.value.trim().toLowerCase(); updateProgress(); });
+    b.appendChild(inp);
+    sC.appendChild(b);
+  });
+  col.appendChild(sC);
+
+  /* Section D */
+  const sD = mkSection('Section D — Multiple choice', 'Choose the best answer A, B, C, or D.');
+  DATA.mc.forEach(q => {
+    qNum++;
+    const b = mkQBlock(qNum, q.text);
+    const opts = mkOpts(q.opts, q.id, q.opts.map(o => o[0]));
+    b.appendChild(opts);
+    sD.appendChild(b);
+  });
+  col.appendChild(sD);
+}
+
+function mkSection(title, desc) {
+  const s = document.createElement('div');
+  s.className = 'q-section';
+  s.innerHTML = `<div class="q-sec-header"><div class="q-sec-title">${title}</div><div class="q-sec-desc">${desc}</div></div>`;
+  return s;
+}
+
+function mkQBlock(n, text) {
+  const d = document.createElement('div');
+  d.className = 'q-block';
+  d.innerHTML = `<div class="q-text"><span class="q-num-badge">${n}</span>${text}</div>`;
+  return d;
+}
+
+function mkOpts(labels, qid, vals) {
+  const v = vals || labels;
+  const d = document.createElement('div');
+  d.className = 'opts';
+  labels.forEach((lbl, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = lbl;
+    btn.dataset.val = v[i];
+    btn.addEventListener('click', () => {
+      d.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      answers[qid] = v[i];
+      updateProgress();
+    });
+    d.appendChild(btn);
+  });
+  return d;
+}
+
+function updateProgress() {
+  const done = Object.keys(answers).filter(k => answers[k] !== '').length;
+  const pct = Math.round(done / 25 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = done + '/25';
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = done < 10;
+  document.getElementById('submit-note').textContent = done < 10 ? `Answer at least 10 questions to submit` : `${done} of 25 answered — ready to submit`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timerSecs--;
+    const m = Math.floor(timerSecs / 60);
+    const s = timerSecs % 60;
+    document.getElementById('timer-val').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    document.getElementById('timer-pill').className = 'timer-pill' + (timerSecs < 300 ? ' warning' : '');
+    if (timerSecs <= 0) { clearInterval(timerInterval); submitTest(); }
+  }, 1000);
+}
+
+function submitTest() {
+  clearInterval(timerInterval);
+  let tScore=0, mhScore=0, gfScore=0, mcScore=0;
+  DATA.tfng.forEach(q => { if(answers[q.id]===q.ans) tScore++; });
+  DATA.headings.forEach(q => { if(answers[q.id]===q.ans) mhScore++; });
+  DATA.gapfill.forEach(q => { const a=(answers[q.id]||'').toLowerCase().trim(); if(a===q.ans.toLowerCase()) gfScore++; });
+  DATA.mc.forEach(q => { if(answers[q.id]===q.ans) mcScore++; });
+  const total = tScore + mhScore + gfScore + mcScore;
+
+  const bands = [
+    { max:7,  band:'< 4.0', label:'Beginner', desc:'Your reading foundation needs significant development. We will start from basics — building vocabulary, comprehension, and question-type familiarity before any exam strategy.', recs:['Start at Module 1 with an extended vocabulary pre-work phase','Add extra sessions on skimming and scanning before question types','Focus on academic vocabulary clusters before any mock tests'] },
+    { max:11, band:'4.0–5.0', label:'Elementary', desc:'You have basic comprehension but struggle with specific question types and paraphrasing. The course will prioritise vocabulary and foundational strategies.', recs:['Full course from Module 1 at a steady pace','Dedicate extra time to True/False/Not Given in Module 3','Weekly vocabulary bank building sessions'] },
+    { max:15, band:'5.0–6.0', label:'Intermediate', desc:'You can follow passages and answer straightforward questions, but tricky types like True/False/Not Given and matching headings still cause errors. A structured approach will close these gaps.', recs:['Start from Module 1, accelerate through Modules 2–3','Extra focus on Passage 3 mastery (Module 8) and time management','Paraphrase recognition drills from week one'] },
+    { max:19, band:'6.0–7.0', label:'Upper intermediate', desc:'A solid foundation is in place. You lose marks mainly on Passage 3 difficulty and subtle paraphrasing traps. The course will sharpen accuracy and time management.', recs:['Begin from Module 3 after a brief review of M1–M2 strategies','Prioritise Passage 3 mastery and gap fill precision','Mock test at Module 3 to set a score baseline'] },
+    { max:23, band:'7.0–8.0', label:'Advanced', desc:'Strong performance across most question types. Focus will be on eliminating errors in high-difficulty questions and achieving consistency under timed conditions.', recs:['Start from Module 5, skip foundational content','Dedicated sessions on high-difficulty question types only','Two full mock tests per month to build consistency'] },
+    { max:25, band:'8.0+', label:'Expert', desc:'Excellent results. You are operating at a high level. The course will fine-tune strategy, eliminate edge-case errors, and target Band 8.5 consistency.', recs:['Jump to Module 8–10 content immediately','Intensive mock testing with detailed error analysis','Focus on eliminating the final 1–2 errors per passage'] },
+  ];
+
+  const b = bands.find(b => total <= b.max) || bands[bands.length-1];
+
+  document.getElementById('res-band').textContent = b.band;
+  document.getElementById('res-title').textContent = b.label + ' — estimated band ' + b.band;
+  document.getElementById('res-desc').textContent = b.desc;
+  document.getElementById('res-total').textContent = total + ' / 25';
+  document.getElementById('res-tfng').textContent = tScore + ' / 8';
+  document.getElementById('res-mh').textContent = mhScore + ' / 5';
+  document.getElementById('res-gf').textContent = gfScore + ' / 6';
+  document.getElementById('res-mc').textContent = mcScore + ' / 6';
+
+  setTimeout(() => {
+    document.getElementById('bar-total').style.width = Math.round(total/25*100) + '%';
+    document.getElementById('bar-tfng').style.width = Math.round(tScore/8*100) + '%';
+    document.getElementById('bar-mh').style.width = Math.round(mhScore/5*100) + '%';
+    document.getElementById('bar-gf').style.width = Math.round(gfScore/6*100) + '%';
+    document.getElementById('bar-mc').style.width = Math.round(mcScore/6*100) + '%';
+  }, 200);
+
+  const recHtml = b.recs.map((r,i) => `<div class="rec-item"><div class="rec-icon">${i+1}</div>${r}</div>`).join('');
+  document.getElementById('rec-body').innerHTML = recHtml;
+
+  document.getElementById('screen-test').classList.remove('active');
+  document.getElementById('topbar').style.display = 'none';
+  document.getElementById('screen-result').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartTest() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  timerSecs = 1800;
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('screen-intro').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
